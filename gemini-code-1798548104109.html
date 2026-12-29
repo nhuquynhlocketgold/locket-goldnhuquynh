@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOCKET GOLD — Nền tảng đặt gói tiện ích cao cấp</title>
+  <meta name="description" content="LOCKET GOLD - Đặt gói 1 năm (45.000đ) và Vĩnh viễn (89.000đ) nhanh chóng, giao diện cao cấp, hỗ trợ tra cứu đơn hàng trực tuyến." />
+  <meta name="keywords" content="locket gold, đặt gói locket, tiện ích ảnh, locket vip" />
+  <meta name="theme-color" content="#050814" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23facc15'/%3E%3Cstop offset='50%25' stop-color='%23a855f7'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b1a'/%3E%3Cpath d='M16 24l8 6 8-12 8 12 8-6-4 18H20L16 24z' fill='url(%23g)'/%3E%3Cpath d='M32 52c-1 0-12-7.5-12-15a6.5 6.5 0 0112-3.5A6.5 6.5 0 0144 37c0 7.5-11 15-12 15z' fill='%23f43f5e' opacity='0.9'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="LOCKET GOLD Trang chủ">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+            <defs>
+              <linearGradient id="logoGold" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#facc15" />
+                <stop offset="0.55" stop-color="#c084fc" />
+                <stop offset="1" stop-color="#38bdf8" />
+              </linearGradient>
+            </defs>
+            <path d="M9 17L17 22L24 10L31 22L39 17L35.5 31H12.5L9 17Z" fill="url(#logoGold)" />
+            <path d="M24 41C23 41 14 35.2 14 29.4C14 26.2 16.5 23.8 19.5 23.8C21.4 23.8 23.1 24.8 24 26.4C24.9 24.8 26.6 23.8 28.5 23.8C31.5 23.8 34 26.2 34 29.4C34 35.2 25 41 24 41Z" fill="#050814" stroke="#facc15" stroke-width="2" />
+          </svg>
+        </span>
+        <span class="brand-text">LOCKET <span class="gold-text">GOLD</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Điều hướng chính">
+        <a href="#pricing">Bảng giá</a>
+        <a href="#gifts">Quà tặng</a>
+        <a href="#features">Tính năng</a>
+        <a href="#ai-quota">Lượt AI</a>
+        <a href="#order-lookup">Tra cứu</a>
+        <a href="#faq">FAQ</a>
+        <a href="./admin.html" class="btn btn-outline btn-sm nav-login">Đăng nhập Admin</a>
+      </nav>
+
+      <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="badge-pill">Dịch vụ độc lập • Giao diện Premium Neon</div>
+          <h1>Nâng tầm trải nghiệm cùng <span class="gradient-text">LOCKET GOLD</span></h1>
+          <p class="hero-desc">
+            Gói tiện ích tối ưu chi phí, thiết kế sang trọng và quy trình đặt hàng minh bạch.
+            Website này là nền tảng bán hàng độc lập (bản demo tĩnh), <strong>không phải</strong> trang web chính thức của Locket.
+          </p>
+          <div class="hero-actions">
+            <a href="#pricing" class="btn btn-glow">Xem bảng giá</a>
+            <a href="#order-lookup" class="btn btn-outline">Tra cứu đơn hàng</a>
+          </div>
+          <div class="hero-note">
+            <span>⚡ Đặt hàng 1 chạm</span>
+            <span>🔒 Không lưu dữ liệu thẻ</span>
+            <span>📱 Tối ưu mọi thiết bị</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="luxury-showcase neon-card">
+            <div class="showcase-glow"></div>
+            <div class="showcase-crown" aria-hidden="true">👑</div>
+            <div class="showcase-title">LOCKET <span class="gold-text">GOLD</span></div>
+            <p class="showcase-sub">Gói 1 năm &amp; Gói vĩnh viễn</p>
+            <div class="showcase-prices">
+              <div class="mini-price">
+                <small>1 Năm</small>
+                <strong class="ice-text">45.000đ</strong>
+              </div>
+              <div class="mini-price highlight">
+                <small>Vĩnh viễn</small>
+                <strong class="gold-text">89.000đ</strong>
+              </div>
+            </div>
+            <a href="#order" class="btn btn-glow btn-full">Đặt gói ngay</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Bảng giá <span class="gradient-text">LOCKET GOLD</span></h2>
+          <p>Hai lựa chọn rõ ràng, giá niêm yết minh bạch, không phát sinh phụ phí ẩn.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="neon-card pricing-card reveal">
+            <div class="plan-badge">Tiết kiệm</div>
+            <h3>Gói 1 Năm</h3>
+            <div class="price ice-text">45.000 <span>VNĐ</span></div>
+            <p class="plan-desc">Phù hợp để trải nghiệm đầy đủ các tiện ích trong 12 tháng.</p>
+            <ul class="feature-list">
+              <li>Thời hạn sử dụng: 12 tháng</li>
+              <li>Hỗ trợ hướng dẫn kích hoạt chi tiết</li>
+              <li>Tạo mã đơn và tra cứu trạng thái trực tuyến</li>
+              <li>Hỗ trợ kỹ thuật trong giờ hành chính</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full select-plan-btn" data-plan="year">Chọn Gói 1 Năm</button>
+          </article>
+
+          <article class="neon-card pricing-card featured reveal">
+            <div class="plan-badge gold-bg">Phổ biến nhất</div>
+            <h3>Gói Vĩnh Viễn</h3>
+            <div class="price gold-text">89.000 <span>VNĐ</span></div>
+            <p class="plan-desc">Mua một lần, tối ưu chi phí dài hạn cùng ưu tiên hỗ trợ.</p>
+            <ul class="feature-list">
+              <li>Thời hạn sử dụng: Dài hạn (theo chính sách gói)</li>
+              <li>Ưu tiên xử lý đơn hàng và hỗ trợ nhanh</li>
+              <li>Đầy đủ quyền truy cập mục Lượt AI (theo hạn mức demo)</li>
+              <li>Xét duyệt quà tặng kèm khi có chương trình hợp pháp</li>
+            </ul>
+            <button type="button" class="btn btn-glow btn-full select-plan-btn" data-plan="lifetime">Chọn Gói Vĩnh Viễn</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gifts -->
+    <section id="gifts" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Khu vực <span class="gold-text">Quà tặng kèm</span></h2>
+          <p>Ưu đãi chỉ áp dụng khi bên bán có quyền cung cấp hợp pháp tại thời điểm triển khai chương trình.</p>
+        </div>
+        <div class="card-grid-2">
+          <div class="neon-card info-card reveal">
+            <div class="card-icon">🎧</div>
+            <h3>Spotify Premium</h3>
+            <p>Quà tặng kèm theo đợt khuyến mãi dành cho đơn hàng đủ điều kiện (chỉ áp dụng khi có quyền cung cấp hợp pháp và theo điều khoản của nhà cung cấp).</p>
+            <span class="status-tag">Điều kiện áp dụng hợp pháp</span>
+          </div>
+          <div class="neon-card info-card reveal">
+            <div class="card-icon">▶️</div>
+            <h3>YouTube Premium</h3>
+            <p>Hỗ trợ trải nghiệm giải trí không quảng cáo khi chương trình quà tặng có sẵn giấy phép/quyền phân phối hợp pháp.</p>
+            <span class="status-tag">Điều kiện áp dụng hợp pháp</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Tính năng <span class="gradient-text">Nổi bật</span></h2>
+          <p>Thiết kế tập trung vào tốc độ, trải nghiệm mượt mà và sự rõ ràng cho khách hàng.</p>
+        </div>
+        <div class="card-grid-3">
+          <div class="neon-card info-card reveal">
+            <div class="card-icon">✨</div>
+            <h3>Giao diện Neon Luxury</h3>
+            <p>Phong cách xanh đen vũ trụ kết hợp viền phát sáng nhẹ nhàng, tối ưu trên màn hình từ 360px.</p>
+          </div>
+          <div class="neon-card info-card reveal">
+            <div class="card-icon">⚡</div>
+            <h3>Tốc độ tải siêu nhanh</h3>
+            <p>Xây dựng bằng HTML5, CSS3 và JavaScript thuần, không phụ thuộc thư viện cồng kềnh.</p>
+          </div>
+          <div class="neon-card info-card reveal">
+            <div class="card-icon">🔎</div>
+            <h3>Tra cứu đơn hàng tức thì</h3>
+            <p>Mỗi đơn tạo một mã riêng biệt giúp bạn kiểm tra trạng thái xử lý ngay trên website.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Quota -->
+    <section id="ai-quota" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Khu vực <span class="ice-text">Lượt AI</span></h2>
+          <p>Thông tin tham khảo về phân bổ lượt sử dụng công cụ AI hỗ trợ sáng tạo (hiển thị minh họa cho bản demo).</p>
+        </div>
+        <div class="card-grid-3">
+          <div class="neon-card ai-card reveal">
+            <h4>Gợi ý Caption</h4>
+            <div class="ai-num ice-text">50</div>
+            <p>lượt / tháng (minh họa gói 1 năm)</p>
+          </div>
+          <div class="neon-card ai-card reveal">
+            <h4>Tối ưu ảnh thông minh</h4>
+            <div class="ai-num gold-text">Không giới hạn*</div>
+            <p>theo chính sách sử dụng hợp lý</p>
+          </div>
+          <div class="neon-card ai-card reveal">
+            <h4>Hỗ trợ ý tưởng nội dung</h4>
+            <div class="ai-num purple-text">24/7</div>
+            <p>khi kết nối hệ thống backend thực tế</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guide -->
+    <section id="guide" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Hướng dẫn <span class="gradient-text">Đặt hàng</span></h2>
+        </div>
+        <div class="steps-grid">
+          <div class="neon-card step-card reveal"><span>01</span><h4>Chọn gói</h4><p>Chọn Gói 1 Năm (45.000đ) hoặc Gói Vĩnh Viễn (89.000đ).</p></div>
+          <div class="neon-card step-card reveal"><span>02</span><h4>Điền thông tin</h4><p>Nhập họ tên, số điện thoại, email và phương thức thanh toán.</p></div>
+          <div class="neon-card step-card reveal"><span>03</span><h4>Nhận mã đơn</h4><p>Hệ thống tạo mã đơn tự động ở trạng thái chờ xác nhận thanh toán.</p></div>
+          <div class="neon-card step-card reveal"><span>04</span><h4>Theo dõi trạng thái</h4><p>Dùng mã đơn để tra cứu tiến độ xử lý tại mục Tra cứu.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Form -->
+    <section id="order" class="section section-alt">
+      <div class="container order-layout">
+        <div class="neon-card order-form-card reveal">
+          <h2>Đặt hàng <span class="gold-text">LOCKET GOLD</span></h2>
+          <p class="muted">Lưu ý: Đây là bản demo dùng <code>localStorage</code>. Đơn hàng không tự động xác nhận thanh toán khi chưa có cổng thanh toán thực tế.</p>
+
+          <form id="orderForm" novalidate>
+            <div class="form-group">
+              <label for="planSelect">Chọn gói dịch vụ</label>
+              <select id="planSelect" name="plan" required>
+                <option value="year" data-price="45000">Gói 1 Năm — 45.000 VNĐ</option>
+                <option value="lifetime" data-price="89000" selected>Gói Vĩnh Viễn — 89.000 VNĐ</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="customerName">Họ và tên</label>
+              <input id="customerName" type="text" placeholder="Ví dụ: Nguyễn Văn A" required minlength="2" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customerPhone">Số điện thoại</label>
+                <input id="customerPhone" type="tel" placeholder="09xxxxxxxx" required />
+              </div>
+              <div class="form-group">
+                <label for="customerEmail">Email</label>
+                <input id="customerEmail" type="email" placeholder="email@domain.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentMethod">Phương thức thanh toán</label>
+              <select id="paymentMethod" required>
+                <option value="Chuyển khoản ngân hàng (chờ xác nhận)">Chuyển khoản ngân hàng (chờ xác nhận)</option>
+                <option value="Ví điện tử (chờ xác nhận)">Ví điện tử (chờ xác nhận)</option>
+              </select>
+            </div>
+
+            <div class="order-total-box">
+              <span>Tổng thanh toán</span>
+              <strong id="orderTotalText" class="gold-text">89.000 VNĐ</strong>
+            </div>
+
+            <button type="submit" class="btn btn-glow btn-full">Xác nhận đặt hàng</button>
+          </form>
+
+          <div id="orderMessage" class="alert-box" hidden role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Order Lookup -->
+        <div class="neon-card lookup-card reveal" id="order-lookup">
+          <h3>Tra cứu trạng thái đơn hàng</h3>
+          <p class="muted">Nhập mã đơn hàng (ví dụ: <code>LG-123456</code>) đã nhận sau khi đặt hàng.</p>
+          <form id="lookupForm" class="lookup-form">
+            <input id="lookupCode" type="text" placeholder="Nhập mã đơn hàng..." required />
+            <button type="submit" class="btn btn-outline">Tra cứu</button>
+          </form>
+          <div id="lookupResult" class="lookup-result" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews (Honest placeholder) -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Đánh giá <span class="gradient-text">Khách hàng</span></h2>
+          <p>Chúng tôi không sử dụng đánh giá giả làm bằng chứng khách hàng thật. Khu vực này sẵn sàng kết nối dữ liệu đánh giá xác thực từ backend.</p>
+        </div>
+        <div class="neon-card empty-reviews reveal">
+          <p>Chưa có đánh giá xác thực nào được đồng bộ trong bản demo tĩnh này.</p>
+          <a href="#order" class="btn btn-outline btn-sm">Trải nghiệm đặt hàng demo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <h2>Câu hỏi <span class="gold-text">Thường gặp</span></h2>
+        </div>
+        <details class="neon-card faq-item reveal">
+          <summary>Website này có phải trang chính thức của Locket không?</summary>
+          <p>Không. LOCKET GOLD là nền tảng website bán hàng độc lập (hiện ở chế độ bản demo tĩnh) và không đại diện cho thương hiệu chính thức của Locket.</p>
+        </details>
+        <details class="neon-card faq-item reveal">
+          <summary>Đơn hàng có được đồng bộ giữa nhiều thiết bị không?</summary>
+          <p>Trong bản demo này, dữ liệu chỉ lưu tại <code>localStorage</code> trên trình duyệt của bạn. Để đồng bộ đa thiết bị, cần kết nối backend và cơ sở dữ liệu an toàn.</p>
+        </details>
+        <details class="neon-card faq-item reveal">
+          <summary>Khi nào đơn hàng chuyển sang trạng thái đã hoàn thành?</summary>
+          <p>Đơn mới luôn ở trạng thái "Chờ xử lý". Quản trị viên chỉ chuyển sang "Hoàn thành" sau khi xác minh thanh toán thực tế từ ngân hàng hoặc cổng thanh toán.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-text">LOCKET <span class="gold-text">GOLD</span></div>
+        <p class="muted">Nền tảng demo bán hàng tĩnh. Không lưu mật khẩu quản trị hay thông tin thẻ thanh toán trên trình duyệt.</p>
+      </div>
+      <div>
+        <h4>Liên hệ</h4>
+        <p class="muted">Email: support@example.com (thay bằng email thực tế)</p>
+        <p class="muted">Giờ hỗ trợ: 08:00 - 21:00</p>
+      </div>
+      <div>
+        <h4>Liên kết nhanh</h4>
+        <p><a href="#pricing">Bảng giá</a> • <a href="#order">Đặt hàng</a> • <a href="./admin.html">Quản trị Admin</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>© 2026 LOCKET GOLD — Bản demo độc lập triển khai trên GitHub Pages.</small>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

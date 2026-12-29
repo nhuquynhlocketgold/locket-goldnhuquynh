@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — LOCKET GOLD (Demo)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="admin-body">
+  <!-- Demo Login Gate -->
+  <div id="adminLoginView" class="admin-login-wrap">
+    <div class="neon-card admin-login-card">
+      <div class="brand-text" style="margin-bottom:8px;">LOCKET <span class="gold-text">GOLD</span> Admin</div>
+      <p class="muted">
+        Phiên bản <strong>Demo</strong> dùng <code>localStorage</code>. Vì lý do bảo mật, hệ thống
+        <strong>không lưu mật khẩu quản trị</strong> trong JavaScript.
+      </p>
+      <div class="form-group">
+        <label for="adminNameInput">Tên hiển thị quản trị viên (demo)</label>
+        <input id="adminNameInput" type="text" placeholder="Ví dụ: Admin Demo" value="Admin Demo" />
+      </div>
+      <button id="enterAdminBtn" type="button" class="btn btn-glow btn-full">Vào Dashboard Demo</button>
+      <p style="text-align:center;margin-top:14px;"><a href="./index.html" class="ice-text">← Quay lại trang chủ</a></p>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Shell -->
+  <div id="adminAppView" class="admin-shell" hidden>
+    <aside class="admin-sidebar">
+      <div class="brand-text" style="margin-bottom:10px;">LOCKET <span class="gold-text">GOLD</span></div>
+      <button type="button" class="admin-nav-btn active" data-tab="overview">Tổng quan</button>
+      <button type="button" class="admin-nav-btn" data-tab="orders">Đơn hàng</button>
+      <button type="button" class="admin-nav-btn" data-tab="customers">Khách hàng</button>
+      <a href="./index.html" class="admin-nav-btn">← Trang bán hàng</a>
+      <button id="logoutAdminBtn" type="button" class="admin-nav-btn" style="margin-top:auto;color:#fca5a5;">Đăng xuất</button>
+    </aside>
+
+    <main class="admin-main">
+      <header style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <div>
+          <h1 style="margin:0;font-size:1.5rem;">Bảng điều khiển quản trị</h1>
+          <small class="muted">Dữ liệu lưu cục bộ trên trình duyệt hiện tại (Demo)</small>
+        </div>
+        <span id="adminUserBadge" class="status-tag"></span>
+      </header>
+
+      <!-- Overview Tab -->
+      <section id="tab-overview">
+        <div class="stat-grid">
+          <div class="neon-card stat-card"><h4>Tổng số đơn hàng</h4><strong id="statTotalOrders" class="ice-text">0</strong></div>
+          <div class="neon-card stat-card"><h4>Chờ xử lý</h4><strong id="statPending" class="gold-text">0</strong></div>
+          <div class="neon-card stat-card"><h4>Đã hoàn thành</h4><strong id="statCompleted" style="color:#86efac;">0</strong></div>
+          <div class="neon-card stat-card"><h4>Tổng doanh thu (Hoàn thành)</h4><strong id="statRevenue" class="gold-text">0 VNĐ</strong></div>
+        </div>
+
+        <div class="neon-card">
+          <h3 style="margin-top:0;">Biểu đồ trạng thái đơn hàng</h3>
+          <canvas id="revenueChart" width="640" height="240" aria-label="Biểu đồ đơn hàng"></canvas>
+        </div>
+      </section>
+
+      <!-- Orders Tab -->
+      <section id="tab-orders" hidden>
+        <div class="neon-card">
+          <div class="toolbar">
+            <input id="searchOrderInput" type="search" placeholder="Tìm theo mã, tên, SĐT, email..." />
+            <select id="filterStatusSelect">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="pending">Chờ xử lý</option>
+              <option value="completed">Đã hoàn thành</option>
+              <option value="cancelled">Đã hủy</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã đơn</th>
+                  <th>Khách hàng</th>
+                  <th>Gói</th>
+                  <th>Tổng tiền</th>
+                  <th>Trạng thái</th>
+                  <th>Hành động</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="orderDetailPanel" class="neon-card" style="margin-top:16px;" hidden></div>
+      </section>
+
+      <!-- Customers Tab -->
+      <section id="tab-customers" hidden>
+        <div class="neon-card">
+          <h3 style="margin-top:0;">Danh sách khách hàng</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Họ tên</th>
+                  <th>Số điện thoại</th>
+                  <th>Email</th>
+                  <th>Số đơn đã đặt</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+  <script>
+    (() => {
+      const store = window.LocketGoldStore;
+      const loginView = document.getElementById("adminLoginView");
+      const appView = document.getElementById("adminAppView");
+      const enterBtn = document.getElementById("enterAdminBtn");
+      const logoutBtn = document.getElementById("logoutAdminBtn");
+      const searchInput = document.getElementById("searchOrderInput");
+      const filterSelect = document.getElementById("filterStatusSelect");
+      const ordersBody = document.getElementById("ordersTableBody");
+      const customersBody = document.getElementById("customersTableBody");
+      const detailPanel = document.getElementById("orderDetailPanel");
+
+      function drawChart(pending, completed, cancelled) {
+        const canvas = document.getElementById("revenueChart");
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const items = [
+          { label: "Chờ xử lý", value: pending, color: "#facc15" },
+          { label: "Hoàn thành", value: completed, color: "#22c55e" },
+          { label: "Đã hủy", value: cancelled, color: "#ef4444" }
+        ];
+        const maxVal = Math.max(1, ...items.map((i) => i.value));
+        const barW = 100;
+        const gap = 80;
+        const startX = 95;
+        const baseY = 190;
+
+        ctx.font = "14px system-ui, sans-serif";
+        ctx.textAlign = "center";
+
+        items.forEach((item, idx) => {
+          const x = startX + idx * (barW + gap);
+          const barH = (item.value / maxVal) * 135;
+          ctx.fillStyle = item.color;
+          ctx.fillRect(x, baseY - barH, barW, barH);
+          ctx.fillStyle = "#f1f5f9";
+          ctx.fillText(String(item.value), x + barW / 2, baseY - barH - 8);
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillText(item.label, x + barW / 2, baseY + 24);
+        });
+      }
+
+      function renderAll() {
+        const orders = store.loadOrders();
+        const pending = orders.filter((o) => o.status === "pending").length;
+        const completed = orders.filter((o) => o.status === "completed").length;
+        const cancelled = orders.filter((o) => o.status === "cancelled").length;
+        const revenue = orders
+          .filter((o) => o.status === "completed")
+          .reduce((sum, o) => sum + Number(o.total || 0), 0);
+
+        document.getElementById("statTotalOrders").textContent = orders.length;
+        document.getElementById("statPending").textContent = pending;
+        document.getElementById("statCompleted").textContent = completed;
+        document.getElementById("statRevenue").textContent = store.formatVND(revenue);
+        drawChart(pending, completed, cancelled);
+
+        // Filter orders
+        const q = searchInput.value.trim().toLowerCase();
+        const statusFilter = filterSelect.value;
+        const filtered = orders.filter((o) => {
+          const matchStatus = statusFilter === "all" || o.status === statusFilter;
+          const matchQuery = !q || [o.code, o.customerName, o.customerPhone, o.customerEmail]
+            .some((v) => String(v || "").toLowerCase().includes(q));
+          return matchStatus && matchQuery;
+        });
+
+        ordersBody.innerHTML = filtered.length
+          ? filtered.map((o) => `
+            <tr>
+              <td><code>${store.escapeHTML(o.code)}</code></td>
+              <td>${store.escapeHTML(o.customerName)}<br><small class="muted">${store.escapeHTML(o.customerPhone)}</small></td>
+              <td>${store.escapeHTML(o.planName)}</td>
+              <td class="gold-text">${store.formatVND(o.total)}</td>
+              <td>
+                <select data-action="status" data-code="${store.escapeHTML(o.code)}" style="padding:6px 8px;width:auto;">
+                  <option value="pending" ${o.status === "pending" ? "selected" : ""}>Chờ xử lý</option>
+                  <option value="completed" ${o.status === "completed" ? "selected" : ""}>Đã hoàn thành</option>
+                  <option value="cancelled" ${o.status === "cancelled" ? "selected" : ""}>Đã hủy</option>
+                </select>
+              </td>
+              <td>
+                <button type="button" class="btn btn-outline btn-sm" data-action="view" data-code="${store.escapeHTML(o.code)}">Chi tiết</button>
+                <button type="button" class="btn-danger" data-action="delete" data-code="${store.escapeHTML(o.code)}">Xóa</button>
+              </td>
+            </tr>
+          `).join("")
+          : `<tr><td colspan="6" class="muted" style="text-align:center;">Chưa có đơn hàng phù hợp.</td></tr>`;
+
+        // Customers aggregate
+        const map = new Map();
+        orders.forEach((o) => {
+          const key = (o.customerEmail || o.customerPhone || o.customerName).toLowerCase();
+          if (!map.has(key)) {
+            map.set(key, { name: o.customerName, phone: o.customerPhone, email: o.customerEmail, count: 0 });
+          }
+          map.get(key).count += 1;
+        });
+
+        const customers = Array.from(map.values());
+        customersBody.innerHTML = customers.length
+          ? customers.map((c) => `
+            <tr>
+              <td>${store.escapeHTML(c.name)}</td>
+              <td>${store.escapeHTML(c.phone)}</td>
+              <td>${store.escapeHTML(c.email)}</td>
+              <td>${c.count}</td>
+            </tr>
+          `).join("")
+          : `<tr><td colspan="4" class="muted" style="text-align:center;">Chưa có khách hàng nào.</td></tr>`;
+      }
+
+      enterBtn.addEventListener("click", () => {
+        const name = document.getElementById("adminNameInput").value.trim() || "Admin Demo";
+        document.getElementById("adminUserBadge").textContent = name;
+        loginView.hidden = true;
+        appView.hidden = false;
+        renderAll();
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        appView.hidden = true;
+        loginView.hidden = false;
+      });
+
+      // Tab switching
+      document.querySelectorAll(".admin-nav-btn[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".admin-nav-btn[data-tab]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          ["overview", "orders", "customers"].forEach((t) => {
+            document.getElementById(`tab-${t}`).hidden = t !== btn.dataset.tab;
+          });
+        });
+      });
+
+      searchInput.addEventListener("input", renderAll);
+      filterSelect.addEventListener("change", renderAll);
+
+      ordersBody.addEventListener("change", (e) => {
+        if (e.target.dataset.action !== "status") return;
+        const code = e.target.dataset.code;
+        const orders = store.loadOrders().map((o) => o.code === code ? { ...o, status: e.target.value } : o);
+        store.saveOrders(orders);
+        renderAll();
+      });
+
+      ordersBody.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const code = btn.dataset.code;
+        const orders = store.loadOrders();
+
+        if (btn.dataset.action === "delete") {
+          const next = orders.filter((o) => o.code !== code);
+          store.saveOrders(next);
+          detailPanel.hidden = true;
+          renderAll();
+        } else if (btn.dataset.action === "view") {
+          const found = orders.find((o) => o.code === code);
+          if (!found) return;
+          detailPanel.hidden = false;
+          detailPanel.innerHTML =
+            `<h3>Chi tiết đơn hàng <code>${store.escapeHTML(found.code)}</code></h3>` +
+            `<p><strong>Khách hàng:</strong> ${store.escapeHTML(found.customerName)}</p>` +
+            `<p><strong>Số điện thoại:</strong> ${store.escapeHTML(found.customerPhone)}</p>` +
+            `<p><strong>Email:</strong> ${store.escapeHTML(found.customerEmail)}</p>` +
+            `<p><strong>Gói:</strong> ${store.escapeHTML(found.planName)} (${store.formatVND(found.total)})</p>` +
+            `<p><strong>Thanh toán:</strong> ${store.escapeHTML(found.paymentMethod)}</p>` +
+            `<p><strong>Thời gian tạo:</strong> ${store.escapeHTML(found.createdAt || "Không rõ")}</p>` +
+            `<p><strong>Trạng thái:</strong> <span class="status-badge ${store.statusClass(found.status)}">${store.statusLabel(found.status)}</span></p>`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
